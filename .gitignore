@@ -22,3 +22,4 @@ test-results/
 playwright-report/
 ml/data/sim_batches.json
 .vercel/
+docs/05-SESSIONS/PROMPT-LOG.md
