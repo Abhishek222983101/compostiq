@@ -45,12 +45,11 @@ export function Seal({ ok, n, at }: { ok: boolean; n: number; at?: number }) {
 
 export function PassportView({ code }: { code: string }) {
   const { data, error, loading, refresh } = useLive<Passport>(`/api/p/${code}`, 60000);
-  const [events, setEvents] = useState<StoredEvent[] | null>(null);
+  const [edited, setEdited] = useState<StoredEvent[] | null>(null);
   const [tampered, setTampered] = useState<number | null>(null);
   const [qr, setQr] = useState("");
-  const chain = events ?? data?.chain;
+  const chain = edited ?? data?.chain;
   const v = useVerifier(chain);
-  useEffect(() => { if (data && !events) setEvents(data.chain); }, [data, events]);
   useEffect(() => { QRCode.toString(`${window.location.origin}/p/${code}`, { type: "svg", margin: 1, errorCorrectionLevel: "M" }).then(setQr).catch(() => setQr("")); }, [code]);
   const autoRan = useRef(false);
   useEffect(() => { if (chain && !autoRan.current && new URLSearchParams(window.location.search).has("verify")) { autoRan.current = true; v.run(); } }, [chain, v]);
@@ -59,9 +58,9 @@ export function PassportView({ code }: { code: string }) {
     const ev = structuredClone(data.chain); const cand = ev.filter((e) => e.type === "inspection" || e.type === "harvest" || e.type === "intake");
     const pick = cand.length ? cand[Math.floor(cand.length / 2)]! : ev[Math.floor(ev.length / 2)]!;
     pick.payload = { ...pick.payload, edited: true }; // changes one event only, in this browser; nothing is written anywhere
-    setEvents(ev); setTampered(pick.seq); v.run(ev);
+    setEdited(ev); setTampered(pick.seq); v.run(ev);
   }, [data, v]);
-  const restore = () => { if (!data) return; setEvents(data.chain); setTampered(null); v.run(data.chain); };
+  const restore = () => { if (!data) return; setEdited(null); setTampered(null); v.run(data.chain); };
   const keyEvents = useMemo(() => (chain ?? []).filter((e) => !["readings_hour", "estimate", "intake", "stir_done", "spray_done"].includes(e.type)).slice(0, 14), [chain]);
   if (error && !data) return <ErrorState what={`passport ${code}`} onRetry={() => refresh()} />;
   if (loading || !data) return <Skeleton className="h-[520px]" />;

@@ -21,8 +21,8 @@
   --stamp: #7C2D12;
   --good: #0f7b4b;
   --good-soft: rgb(15 123 75 / 0.09);
-  --warn: #8A6A00;
-  --warn-soft: rgb(138 106 0 / 0.1);
+  --warn: #7A5B00;
+  --warn-soft: rgb(122 91 0 / 0.1);
   --risk: #c2261b;
   --risk-soft: rgb(194 38 27 / 0.07);
   --lvl-0: var(--good);
@@ -31,7 +31,7 @@
   --lvl-3: var(--good);
   --estimate: #3F5A86;
   --estimate-soft: rgb(63 90 134 / 0.08);
-  --sim: #71717A;
+  --sim: #5C5C65;
   --kraft: #EFE6D6;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 

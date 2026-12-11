@@ -1,0 +1,26 @@
+name: ci
+on: { push: { branches: [main] }, pull_request: {} }
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 10.28.2 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile=false
+      - name: Engine tests (chain, signing, rules, safety, simulator)
+        run: pnpm --filter @ciq/engine test
+      - name: Firmware safety vectors (C++)
+        run: make -C firmware test
+      - name: Vectors header is up to date
+        run: node tools/gen-safety-vectors.mjs && git diff --exit-code firmware/lib/safety/vectors_generated.h
+      - name: Session tests
+        run: pnpm --filter @ciq/web exec vitest run tests/session.test.ts --reporter=dot
+        env: { SESSION_SECRET: "ci-secret-ci-secret-ci-secret-ci-secret-12345" }
+      - run: pnpm --filter @ciq/web lint
+      - run: pnpm --filter @ciq/web typecheck
+      - name: Build
+        run: pnpm --filter @ciq/web build
+        env: { SESSION_SECRET: "ci-secret-ci-secret-ci-secret-ci-secret-12345", DATABASE_URL: "postgresql://ci:ci@localhost/ci", UNIT_SECRET_KEY: "0000000000000000000000000000000000000000000000000000000000000000" }

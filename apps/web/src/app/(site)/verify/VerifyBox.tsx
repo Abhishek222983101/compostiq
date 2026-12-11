@@ -21,7 +21,9 @@ export function VerifyBox() {
       else { const j = JSON.parse(t) as { chain?: StoredEvent[] } | StoredEvent[]; const chain = Array.isArray(j) ? j : j.chain; if (!Array.isArray(chain)) throw new Error("Paste a passport JSON with a chain array."); setRes({ r: await verifyChain(chain), n: chain.length }); }
     } catch (e) { setErr(e instanceof Error && e.message.length < 90 ? e.message : "That isn't a batch code or a passport JSON."); } finally { setBusy(false); }
   }
-  useEffect(() => { const c = sp.get("code"); if (c) { setText(c); void go(c); } /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, []);
+  // One-time: open a passport linked as /verify?code=...
+  // eslint-disable-next-line react-hooks/set-state-in-effect, react-hooks/exhaustive-deps
+  useEffect(() => { const c = sp.get("code"); if (c) { setText(c); void go(c); } }, []);
   return (
     <div className="mx-auto max-w-[860px]">
       <CornerFrame label="passport" className="p-5 md:p-7">

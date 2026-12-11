@@ -60,5 +60,6 @@ export async function syncAnomalies(unit: string, now = Date.now()): Promise<Ano
   for (const a of found) if (!have.has(a.code)) await db`insert into anomalies (unit, batch, code, severity, detail, suggested) values (${unit}, ${b?.code ?? null}, ${a.code}, ${a.severity}, ${JSON.stringify(a.detail)}::jsonb, ${a.suggested})`;
   const now_codes = new Set<string>(found.map((a) => a.code));
   for (const o of open) if (!now_codes.has(o.code) && o.code !== "INGEST_REJECTED" && o.code !== "SEQ_GAP") await db`update anomalies set closed_at = now() where id = ${o.id}`;
+  await db`update anomalies set closed_at = now() where unit = ${unit} and code in ('INGEST_REJECTED','SEQ_GAP') and closed_at is null and opened_at < now() - interval '30 minutes'`;
   return found;
 }

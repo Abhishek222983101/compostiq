@@ -11,14 +11,15 @@ export const MAX_BODY = 64 * 1024;
 export type IngestResult = { status: number; body: Record<string, unknown> };
 type Head = { unit: string | null; ts: number; sig: string | null };
 
-async function quarantine(unit: string | null, reason: string, detail: string, raw: string, headers: Record<string, string>) {
+/** `authed` = the signature already verified. Only then may the request touch the unit's displayed health: anyone on the internet can send a bad signature claiming to be PWI-A, and that must not flag it. */
+async function quarantine(unit: string | null, reason: string, detail: string, raw: string, headers: Record<string, string>, authed = false) {
   const db = sql();
   await db`insert into quarantine (unit, reason, detail, raw_body, headers) values (${unit}, ${reason}, ${detail.slice(0, 300)}, ${raw.slice(0, 8192)}, ${JSON.stringify(headers)}::jsonb)`;
-  if (unit && /^[A-Z]{3}-[A-Z]$/.test(unit)) {
+  if (authed && unit && /^[A-Z]{3}-[A-Z]$/.test(unit)) {
     const known = (await db`select 1 from units where code = ${unit}`).length > 0;
     if (known) {
       const open = await db`select 1 from anomalies where unit = ${unit} and code = 'INGEST_REJECTED' and closed_at is null and opened_at > now() - interval '10 minutes'`;
-      if (!open.length) await db`insert into anomalies (unit, code, severity, detail, suggested) values (${unit}, 'INGEST_REJECTED', 'risk', ${JSON.stringify({ reason })}::jsonb, 'A request claiming to be this unit was rejected. If the unit itself is sending, check its clock and secret; otherwise someone is probing the endpoint.')`;
+      if (!open.length) await db`insert into anomalies (unit, code, severity, detail, suggested) values (${unit}, 'INGEST_REJECTED', 'warn', ${JSON.stringify({ reason })}::jsonb, 'A correctly signed request from this unit was set aside (replay, gap or malformed body). The unit should resend from the expected sequence.')`;
     }
   }
 }
@@ -69,14 +70,14 @@ export async function handleIngest(rawBody: string, head: Head, headers: Record<
   if (!v.ok) { await quarantine(u.code, v.reason, v.reason === "ts_window" ? "timestamp outside ±300 s" : "signature mismatch", rawBody, headers); return { status: 401, body: { error: "Unauthorised." } }; }
 
   let json: unknown;
-  try { json = JSON.parse(rawBody); } catch { await quarantine(u.code, "malformed", "not JSON", rawBody, headers); return { status: 400, body: { error: "Body is not valid JSON." } }; }
+  try { json = JSON.parse(rawBody); } catch { await quarantine(u.code, "malformed", "not JSON", rawBody, headers, true); return { status: 400, body: { error: "Body is not valid JSON." } }; }
   const parsed = IngestBody.safeParse(json);
-  if (!parsed.success || parsed.data.unit !== u.code) { await quarantine(u.code, "malformed", parsed.success ? "unit mismatch" : parsed.error.issues[0]?.message ?? "schema", rawBody, headers); return { status: 400, body: { error: "Body does not match the ingest contract." } }; }
+  if (!parsed.success || parsed.data.unit !== u.code) { await quarantine(u.code, "malformed", parsed.success ? "unit mismatch" : parsed.error.issues[0]?.message ?? "schema", rawBody, headers, true); return { status: 400, body: { error: "Body does not match the ingest contract." } }; }
   const b = parsed.data;
 
   const expected = Number(u.last_seq) + 1;
-  if (b.seq_to < expected) { await quarantine(u.code, "replay", `seq ${b.seq_from}-${b.seq_to} already stored`, rawBody, headers); return { status: 409, body: { error: "replay", expected_seq: expected } }; }
-  if (b.seq_from !== expected) { await quarantine(u.code, "gap", `got ${b.seq_from}, expected ${expected}`, rawBody, headers); return { status: 409, body: { error: "gap", expected_seq: expected } }; }
+  if (b.seq_to < expected) { await quarantine(u.code, "replay", `seq ${b.seq_from}-${b.seq_to} already stored`, rawBody, headers, true); return { status: 409, body: { error: "replay", expected_seq: expected } }; }
+  if (b.seq_from !== expected) { await quarantine(u.code, "gap", `got ${b.seq_from}, expected ${expected}`, rawBody, headers, true); return { status: 409, body: { error: "gap", expected_seq: expected } }; }
 
   const [batchRow] = (await db`select code from batches where unit = ${u.code} and stage in ('active','curing','ready') order by opened_at desc limit 1`) as { code: string }[];
   const batch = batchRow?.code ?? null;

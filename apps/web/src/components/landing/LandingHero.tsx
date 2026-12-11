@@ -29,14 +29,14 @@ export function LandingHero() {
           <p className="lead mx-auto mt-5 max-w-[46ch]">The whole loop in four steps. Click a step, or let it play.</p>
         </div>
         <div className="mt-12 md:mt-14"><StoryPanel live={{ core: lead?.t_core ?? undefined, events: bt?.batch.head_seq }} /></div>
-        <dl className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
           {facts.map((x) => (
-            <Link key={x.h} href={x.href} className="group border-t-2 border-ink pt-4">
-              <dt className="flex items-center justify-between text-[19px] font-medium">{x.h}<span className="text-[13px] font-normal">{x.tag}</span></dt>
-              <dd className="mt-2 text-[16px] leading-[1.55] text-muted-ink transition-colors group-hover:text-ink">{x.p}</dd>
-            </Link>
+            <li key={x.h}><Link href={x.href} className="group block border-t-2 border-ink pt-4">
+              <span className="flex items-center justify-between text-[19px] font-medium">{x.h}<span className="text-[13px] font-normal">{x.tag}</span></span>
+              <span className="mt-2 block text-[16px] leading-[1.55] text-muted-ink transition-colors group-hover:text-ink">{x.p}</span>
+            </Link></li>
           ))}
-        </dl>
+        </ul>
       </div>
     </section>
   );

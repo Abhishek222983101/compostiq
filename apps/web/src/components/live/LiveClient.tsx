@@ -27,7 +27,7 @@ export function LiveClient() {
       <div className="mt-6 grid gap-6 lg:grid-cols-[1.15fr_1fr]">
         <Panel title="Live log" right={<DataTag at={feed?.as_of} />} pad={false}>
           <div className="border-b border-hairline px-4 py-3"><Tabs tabs={KIND_TAB} value={tab} onChange={setTab} /></div>
-          <ul className="max-h-[520px] divide-y divide-hairline overflow-y-auto" aria-live="polite">
+          <ul tabIndex={0} aria-label="Live log, newest first" className="max-h-[520px] divide-y divide-hairline overflow-y-auto focus-visible:outline-2 focus-visible:outline-brand" aria-live="polite">
             {items.length === 0 && <li className="px-4 py-8 text-center text-[15px] text-muted-foreground">Nothing here yet.</li>}
             {items.map((i, k) => (
               <li key={`${i.at}-${k}`} className="flex items-start justify-between gap-3 px-4 py-3">

@@ -41,7 +41,7 @@ const UNITS: UnitPlan[] = [
     { code: "PWI-A-0041", startAgoH: 26 * 24 + 8, hours: 25 * 24, source: "Wing A", stage: "packaged", finished: { gi: gi1, reuse: true, sold: { buyer: "buy-1", g: 1500 } } },
     { code: "PWI-A-0042", startAgoH: 9 * 24 + 5, hours: 9 * 24 + 5, source: "Wing A", stage: "active", params: { seed: 12, q0: 0.46 } },
   ] },
-  { code: "PWI-B", society: "PWI", label: "Powai B · wing B kitchens", kind: "simulated", interval_s: 600, autoOperator: false, seed: 21, batches: [
+  { code: "PWI-B", society: "PWI", label: "Powai B · wing B kitchens", kind: "simulated", interval_s: 60, autoOperator: false, seed: 21, batches: [
     { code: "PWI-B-0007", startAgoH: 3 * 24 + 2, hours: 3 * 24 + 2, source: "Wing B", stage: "active", operator: false, params: { seed: 22, start_moisture: 0.5, q0: 0.46 } },
   ] },
   { code: "PWI-C", society: "PWI", label: "Powai C · club house", kind: "simulated", interval_s: 600, autoOperator: true, seed: 31, batches: [

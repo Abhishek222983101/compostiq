@@ -106,7 +106,7 @@ export function BatchClient({ code }: { code: string }) {
                 <span className={cn("rounded-sm border px-2 py-0.5 font-mono text-[12px]", c.outcome === "improved" ? "border-good/40 text-good" : c.outcome === "pending" ? "border-hairline-strong text-muted-foreground" : "border-warn/50 text-warn")}>{c.outcome}</span></li>))}</ul>)}
         </Panel>
         <Panel title="Evidence" right={<span className="font-mono text-[12px] text-muted-foreground">head {b.head_seq} events</span>} pad={false}>
-          <ul className="max-h-[420px] divide-y divide-hairline overflow-y-auto">{events.slice(0, 40).map((e) => (
+          <ul tabIndex={0} aria-label="Passport events, newest first" className="max-h-[420px] divide-y divide-hairline overflow-y-auto focus-visible:outline-2 focus-visible:outline-brand">{events.slice(0, 40).map((e) => (
             <li key={e.seq} className="flex items-center justify-between gap-3 px-4 py-2.5"><div className="min-w-0"><p className="truncate text-[14.5px]"><span className="font-mono text-[12.5px] text-muted-foreground">#{e.seq}</span> {e.type}</p><p className="truncate font-mono text-[11.5px] text-muted-foreground">{e.actor}</p></div><div className="text-right"><Hash value={e.hash} a={6} b={4} /><p className="font-mono text-[11px] text-muted-foreground">{ago(e.ts)}</p></div></li>))}</ul>
         </Panel>
       </div>

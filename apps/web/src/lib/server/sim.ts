@@ -36,7 +36,8 @@ async function tickUnit(code: string, nowMs: number): Promise<number> {
   if (sim.tank_day !== day) { tank = 5; sim.tank_day = day; }
   const [wt] = (await db`select coalesce(sum((payload->>'ml')::float8), 0) / 1000 as l from batch_events where batch = ${batch.code} and type = 'spray_done' and ts > now() - interval '24 hours'`) as { l: number }[];
   let waterToday = Number(wt?.l ?? 0);
-  let pending: Cmd[] = [];
+  // Commands the server delivered in an earlier tick's last response but the unit has not executed yet.
+  let pending: Cmd[] = (await db`select id, kind, params from commands where unit = ${code} and status = 'sent' and expires_at > now() order by created_at`) as Cmd[];
   let sent = 0;
   const interval = u.interval_s * 1000;
   const step = Math.min(10, Math.max(1, Math.round(interval / 60_000)));

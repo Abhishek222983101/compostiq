@@ -1,0 +1,12 @@
+name: sim-tick
+# Keeps the simulated units moving on the public site. Needs the repository secret CRON_SECRET (same value as on Vercel).
+on:
+  schedule: [{ cron: "*/10 * * * *" }]
+  workflow_dispatch: {}
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Poke the simulator
+        run: |
+          curl -fsS -m 55 -H "authorization: Bearer ${{ secrets.CRON_SECRET }}" "https://compostiq.vercel.app/api/cron/sim" || echo "tick failed (is CRON_SECRET set?)"

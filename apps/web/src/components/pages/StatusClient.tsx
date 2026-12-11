@@ -3,14 +3,16 @@ import Link from "next/link";
 import { Check, TriangleAlert } from "lucide-react";
 import { Panel, DataTag, ErrorState, Skeleton } from "@/components/kit";
 import { useLive, ago } from "@/lib/ui/live";
+import { useNow } from "@/lib/ui/now";
 import { cn } from "@/lib/utils";
 
 type S = { db_ms: number; events: number; readings: number; units: { code: string; kind: string; status: string; last_seen_at: string | null; interval_s: number }[]; quarantined_24h: number; last_ingest: string | null; as_of: string };
 export function StatusClient() {
   const { data, error, refresh } = useLive<S>("/api/data/status", 10000);
+  const now = useNow(10000);
   if (error && !data) return <ErrorState what="status" onRetry={() => refresh()} />;
   if (!data) return <Skeleton className="h-64" />;
-  const stale = (u: S["units"][number]) => !u.last_seen_at || Date.now() - new Date(u.last_seen_at).getTime() > Math.max(900, 6 * u.interval_s) * 1000;
+  const stale = (u: S["units"][number]) => !u.last_seen_at || now - new Date(u.last_seen_at).getTime() > Math.max(900, 6 * u.interval_s) * 1000;
   const bad = data.units.filter(stale).length;
   const ok = data.db_ms < 1500 && bad === 0;
   return (

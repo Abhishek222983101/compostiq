@@ -8,6 +8,7 @@ import { type UnitResp, kindTag } from "@/components/app/types";
 import { PhaseGlyph } from "@/components/site/UnitChip";
 import { phaseByKey } from "@/lib/phases";
 import { useLive, ago } from "@/lib/ui/live";
+import { useNow } from "@/lib/ui/now";
 import { useMe } from "@/lib/ui/session";
 import { post } from "@/lib/ui/api";
 import { BAND } from "@ciq/engine";
@@ -28,6 +29,7 @@ function Gauge({ label, value, unit, band, sub }: { label: string; value: number
 export function UnitClient({ code }: { code: string }) {
   const { data, error, loading, refresh } = useLive<UnitResp>(`/api/data/unit/${code}`, 15000);
   const { can } = useMe();
+  const now = useNow();
   const [busy, setBusy] = useState<string | null>(null);
   if (error && !data) return <ErrorState what={`unit ${code}`} onRetry={() => refresh()} />;
   if (loading || !data) return <div className="grid gap-3 md:grid-cols-4">{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-32" />)}</div>;
@@ -37,7 +39,7 @@ export function UnitClient({ code }: { code: string }) {
   const st = batch?.state;
   const ph = phaseByKey(batch?.phase);
   const open = anomalies.filter((a) => !a.closed_at);
-  const stale = unit.last_seen_at ? (Date.now() - new Date(unit.last_seen_at).getTime()) / 1000 > 3 * unit.interval_s : true;
+  const stale = unit.last_seen_at ? (now - new Date(unit.last_seen_at).getTime()) / 1000 > 3 * unit.interval_s : true;
   const act = async (kind: "stir" | "spray", body: object, label: string) => {
     setBusy(label);
     const r = await post(`/api/units/${unit.code}/commands`, { kind, ...body });
