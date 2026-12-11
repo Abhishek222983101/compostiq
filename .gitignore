@@ -14,3 +14,11 @@ graft/
 *.log
 .vercel
 .env*
+
+# local artefacts
+docs/03-SYSTEM/ref-bunker/
+.playwright-mcp/
+test-results/
+playwright-report/
+ml/data/sim_batches.json
+.vercel/

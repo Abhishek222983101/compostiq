@@ -19,4 +19,8 @@ last_updated: 2026-12-11
 | Q-10 | LLM provider + key for the photo check and copilot | Owner | P11 | Fixture mode only |
 | Q-11 | Is "ATS" Aniruddha Telemetry Systems, and will they judge PS02? | PS02 contact | Pitch emphasis | Stress telemetry reliability anyway |
 | Q-12 | Final BOM total after buying | R2 | Slide 3 number | Quote range ₹6,000–8,500 |
-| Q-13 | Neon project: owner creates, or approves me creating one? Vercel account to deploy to | Owner | P0.3, P12 | — (blocking P0) |
+| Q-13 | ~~Neon project and Vercel~~ **Answered 11 Dec:** Neon project `compostiq` created, Vercel project `compostiq` deployed | Owner | — | done |
+| Q-14 | Hindi and Marathi task lines on `/ops` are our first drafts. Native-speaker check | R4 / a Marathi speaker | Operator screen | Shown with a note |
+| Q-15 | Copy verbatim quotes (SWM Rules 2026 gazette, BMC notice in HT, 22 May 2026) for the why-now section | R4 | Landing | Summaries marked "not a quotation" |
+| Q-16 | Compile and flash `firmware/src/main.cpp` on the real board; confirm the ISRG root bundle call works on the installed arduino-esp32 | R2 | D1 | Marked not compiled |
+| Q-17 | Real unit: start the batch, then `tools/provision-unit.mjs PWI-A --real` | R2 | D1 | Fleet stays simulated |

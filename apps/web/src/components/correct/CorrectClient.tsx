@@ -95,7 +95,7 @@ export function CorrectClient() {
 
       <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label="Last correction" value={last ? `${last.before.moisture_pct}→${last.after?.moisture_pct ?? "…"} %` : "–"} sub={last ? last.outcome : "none yet on this batch"} />
-        <Stat label="Formula" value="W = M(t−m)/(1−t)" sub="water; dry matter has its own" />
+        <Stat label="Formula" value="W = f(M, m, t)" sub="water to add = M(t−m)/(1−t); dry matter has its own" />
         <Stat label="Safety caps" value="1.5 L · 3 L" sub="per cycle · per day, checked twice" />
         <Stat label="Re-check" value="10 min" sub="after the water has settled" />
       </div>

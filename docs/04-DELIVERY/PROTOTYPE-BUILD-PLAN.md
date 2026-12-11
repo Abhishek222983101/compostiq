@@ -3,6 +3,24 @@ doc: prototype-build-plan (hackathon, plan of record)
 status: live checklist
 last_updated: 2026-12-11
 ---
+## Build status (11 Dec 2026): evidence
+| Phase | State | Evidence |
+|---|---|---|
+| Q0 Bunker port | ✅ done | Shell ported with ember tokens, role cookie, header/footer/tour; `pnpm build` green; leftover-word grep clean; screenshots in `docs/screens/` |
+| Q1 Data + seed + simulator | ✅ done | `apps/web/db/schema.sql` (19 tables, append-only triggers), `db-seed.mts` (8 batches, 15.8k readings, 2.9k events), simulator ticks through the signed ingest. **Deviation:** plain SQL on the Neon HTTP driver instead of Drizzle (D-17) |
+| Q2 Ingest + chain + verify | ✅ done | `ingest.test.ts` (11 live-DB tests), `chain.test.ts` (12), `tools/verify.mjs` is an independent implementation and agrees with the server |
+| Q3 Engine | ✅ done | 58 engine tests incl. honesty test; `ml/report.md` (simulated only) |
+| Q4 Landing | ✅ done | `/` with live hero, four-step panel, walls, tour, FAQ; why-now uses summaries **not quotes** (verbatim quotes still to add, Q-15) |
+| Q5 Live + unit | ✅ done | `/live`, `/units/[code]`, `/fleet`, `/status` |
+| Q6 Batch page | ✅ done | `/b/[code]`: phase gauge, ladder, fingerprint, estimate card, stage rail, inspection form; gate test in `flows.spec.ts` |
+| Q7 Correction loop | ✅ done on simulated units | Loop run end to end on prod data: approve → command → spray 1170 ml → moisture 47.1 → 55 %; recheck/finalize code in `corrections.ts`. Real-unit run waits for hardware |
+| Q8 Passport + verify | ✅ done | `/p/[code]`, `/verify`, bag labels; browser verify, break and restore covered by Playwright |
+| Q9 Safety drill | ✅ done | `/drill`: 6 of 6 pass; steps 1,2,3,6 run the shared table, 4 the calibration + anomaly code, 5 the real signed ingest on drill unit DRL-A |
+| Q10 Market + society + impact | ✅ done | `/market`, `/s/[code]` (+ compliance print and CSV), `/impact`; stock CHECK constraint tested |
+| Q11 Proofs, roadmap, how, model | ✅ done | `/proofs` (14 + 1 rows, honest states), `/roadmap`, `/how/*`, `/model`, `/docs`, guides on every page |
+| Q12 Firmware + unit | 🟡 partly | C++ safety table + 19/19 native vectors ✅; `src/main.cpp` written, **not compiled or flashed**; BOM, wiring, calibration plan written; **real unit not built** |
+| Q13 Polish, deploy, capture | ✅ done | Lint, typecheck, build green; axe on 9 pages, mobile overflow on 8; deployed https://compostiq.vercel.app; repo https://github.com/Abhishek222983101/compostiq |
+
 
 # CompostIQ hackathon prototype: build plan
 **Builds:** `03-SYSTEM/PROTOTYPE-ARCHITECTURE.md` (what) on `03-SYSTEM/PROTOTYPE-UI-MAP.md` (look: the Bunker shell). Hardware: `03-SYSTEM/HARDWARE.md`.

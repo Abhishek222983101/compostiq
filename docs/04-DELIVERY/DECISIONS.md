@@ -23,3 +23,8 @@ last_updated: 2026-12-11
 | D-15 | Demo auth: 4 role cards + signed cookie, roles checked server-side; Neon Auth + RLS shown as future scope | Meets D11 (role-based access) and saves a day | [DECISION] |
 | D-16 | A `/roadmap` page and a `/proofs` wall are part of the product | Makes "future scope" and PS coverage visible to judges, as Bunker's proof wall did | [DECISION] |
 | D-11 | No carbon-credit revenue pitched for bulk-generator societies; CO₂e only as a labelled estimate | Gold Standard method excludes legally mandated processing (RESEARCH F-22) | [DECISION] |
+| D-17 | Plain SQL (`schema.sql`) on the Neon HTTP driver instead of Drizzle; race-safe chain append in **one CTE** (conditional head update + insert) | Fewer moving parts, no interactive transactions needed on serverless; behaviour is covered by live-DB tests | [DECISION] |
+| D-18 | The simulator runs **inside the app** through the same signed ingest, ticked on page polls, a daily Vercel cron and a 10-minute GitHub Action | Hobby cron is daily only; keeps the live link moving; proves the real path | [DECISION] |
+| D-19 | Unauthenticated ingest failures never touch a unit's health or alerts; only signature-verified failures raise a warning that auto-clears in 30 min | Found by our own e2e test: anyone could have flagged PWI-A as faulty | [DECISION] |
+| D-20 | Safety interlocks are one table (`safety.ts` + `safety-vectors.json`) shared with C++ through a generated header | The drill and the firmware cannot disagree | [DECISION] |
+| D-21 | Why-now section uses our own summaries with a "not a quotation" note instead of quotes | We have not yet copied verbatim text from the gazette or the news article (Q-15) | [DECISION] |

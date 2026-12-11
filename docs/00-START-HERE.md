@@ -23,10 +23,10 @@ last_updated: 2026-12-11
 ## Current state
 | | |
 |---|---|
-| Stage | Docs complete (11 Dec); no code yet |
-| Next | PROTOTYPE-BUILD-PLAN Q0 (port the Bunker shell) → M1 deck screens by 17 Dec; PPT by 18 Dec |
-| Blocking questions | Q-01 pre-built allowed? · Q-03 registered by 21 Dec? · Q-13 Neon/Vercel |
-| Live link | — |
+| Stage | **Built and deployed** (11 Dec). Live: https://compostiq.vercel.app · repo: https://github.com/Abhishek222983101/compostiq |
+| Next | Build the real unit (HARDWARE.md), compile + flash firmware, start the real batch; add verbatim quotes; rebuild the PPT screenshots |
+| Blocking questions | Q-16 compile firmware · Q-17 real unit · Q-01 pre-built allowed? · Q-03 registered by 21 Dec? |
+| Live link | https://compostiq.vercel.app |
 
 ## Hard rules
 1. Measure, don't claim: estimates always labelled, as ranges with reasons.
