@@ -1,0 +1,21 @@
+{
+  "name": "compostiq",
+  "private": true,
+  "description": "CompostIQ: a smart compost unit and platform. Every kilo weighed, monitored, corrected and proven.",
+  "license": "MIT",
+  "packageManager": "pnpm@10.28.2",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "pnpm --filter @ciq/web dev",
+    "build": "pnpm --filter @ciq/web build",
+    "start": "pnpm --filter @ciq/web start",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "db:push": "pnpm --filter @ciq/web db:push",
+    "db:seed": "pnpm --filter @ciq/web db:seed",
+    "sim": "pnpm --filter @ciq/sim start",
+    "e2e": "pnpm --filter @ciq/web e2e"
+  },
+  "devDependencies": { "tsx": "4.23.15", "typescript": "^5.9.3", "vitest": "5.1.2", "@types/node": "^22.20.7" }
+}

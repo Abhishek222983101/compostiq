@@ -1,0 +1,220 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/*
+ * CompostIQ: one light theme on the Bunker shell. Neutral base, ember is the brand (PROTOTYPE-UI-MAP §2).
+ * Structure, shell and motion come from the NiryatIQ landing (decision D26); every word and colour decision is Bunker's.
+ */
+:root {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --surface-2: #f4f4f5;
+  --ink: #09090b;
+  --ink-muted: #5f6068;
+  --hairline: rgb(9 9 11 / 0.07);
+  --hairline-strong: rgb(9 9 11 / 0.13);
+  --brand: #C2410C;
+  --brand-hover: #9A3412;
+  --brand-ink: #ffffff;
+  --brand-soft: rgb(194 65 12 / 0.06);
+  --signal: #C2410C;
+  --stamp: #7C2D12;
+  --good: #0f7b4b;
+  --good-soft: rgb(15 123 75 / 0.09);
+  --warn: #8A6A00;
+  --warn-soft: rgb(138 106 0 / 0.1);
+  --risk: #c2261b;
+  --risk-soft: rgb(194 38 27 / 0.07);
+  --lvl-0: var(--good);
+  --lvl-1: var(--warn);
+  --lvl-2: var(--brand);
+  --lvl-3: var(--good);
+  --estimate: #3F5A86;
+  --estimate-soft: rgb(63 90 134 / 0.08);
+  --sim: #71717A;
+  --kraft: #EFE6D6;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --background: var(--bg);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --primary: var(--brand);
+  --primary-foreground: var(--brand-ink);
+  --secondary: var(--surface-2);
+  --secondary-foreground: var(--ink);
+  --muted: var(--surface-2);
+  --muted-foreground: var(--ink-muted);
+  --accent: var(--surface-2);
+  --accent-foreground: var(--ink);
+  --destructive: var(--risk);
+  --border: var(--hairline-strong);
+  --input: var(--hairline-strong);
+  --ring: var(--signal);
+  --radius: 0.625rem;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted-ink: var(--ink-muted);
+  --color-hairline: var(--hairline);
+  --color-hairline-strong: var(--hairline-strong);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-risk: var(--risk);
+  --color-risk-soft: var(--risk-soft);
+  --color-stamp: var(--stamp);
+  --color-signal: var(--signal);
+  --color-estimate: var(--estimate);
+  --color-estimate-soft: var(--estimate-soft);
+  --color-sim: var(--sim);
+  --color-kraft: var(--kraft);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-allo), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-face), ui-serif, Georgia, serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --ease-out-soft: var(--ease);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+
+  --animate-marquee: marquee var(--duration) infinite linear;
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-100% - var(--gap))); }
+  }
+}
+
+@layer base {
+  html { background: var(--bg); scroll-behavior: smooth; }
+  p, li, dd { text-wrap: pretty; }
+  h1, h2, h3 { text-wrap: balance; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-variation-settings: "ROND" 12;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  @media (min-width: 768px) { body { font-size: 17px; } }
+  button { cursor: pointer; }
+}
+
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; border-radius: 6px; }
+.tabular { font-variant-numeric: tabular-nums; }
+.font-display, h1.display, h2.display { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.012em; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+@media (prefers-contrast: more) {
+  :root { --hairline: var(--hairline-strong); --brand-soft: transparent; }
+}
+
+/* Step progress: fills over the step's duration, then the next step starts. */
+@keyframes dg-fill { from { width: 0; } to { width: 100%; } }
+.dg-fill { animation-name: dg-fill; animation-timing-function: linear; animation-fill-mode: forwards; }
+@keyframes dg-flow { to { stroke-dashoffset: -20; } }
+.dg-wire-live { stroke-dasharray: 5 5; animation: dg-flow 0.9s linear infinite; }
+@keyframes dg-fill-y { from { height: 0; } to { height: 100%; } }
+.dg-fill-y { animation-name: dg-fill-y; animation-timing-function: linear; animation-fill-mode: forwards; }
+
+@keyframes drawer-in { from { transform: translateX(-100%); } to { transform: none; } }
+.drawer-in { animation: drawer-in 0.26s var(--ease); }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.fade-in { animation: fade-in 0.2s ease-out; }
+@keyframes fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.fade-up { animation: fade-up 350ms var(--ease) both; }
+@keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+.pulse-dot { animation: pulse-dot 2s var(--ease) infinite; }
+@keyframes stamp-in { from { opacity: 0; transform: scale(1.3); } to { opacity: 1; transform: none; } }
+.stamp-in { animation: stamp-in 220ms var(--ease) both; }
+@keyframes scan { 0% { transform: translateY(0); } 100% { transform: translateY(100%); } }
+@keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+.blink { animation: blink 1.1s steps(1) infinite; }
+
+/* Page transition on route change: content fades up once. */
+main#main { animation: fade-up 300ms var(--ease) both; }
+
+/* Prose for docs. */
+.prose-bk { color: var(--ink); font-size: 16px; line-height: 1.75; }
+.prose-bk h2 { font-size: 26px; line-height: 1.2; font-weight: 500; margin: 2.6em 0 0.6em; scroll-margin-top: 96px; letter-spacing: -0.01em; }
+.prose-bk h3 { font-size: 19px; font-weight: 500; margin: 2em 0 0.5em; scroll-margin-top: 96px; }
+.prose-bk p { margin: 0.9em 0; color: color-mix(in oklab, var(--ink) 86%, white); }
+.prose-bk a:not([class]) { color: var(--signal); text-decoration: underline; text-decoration-color: rgb(194 65 12 / .3); text-underline-offset: 3px; }
+.prose-bk a:not([class]):hover { text-decoration-color: var(--signal); }
+.prose-bk ul { list-style: none; padding: 0; margin: 0.9em 0; }
+.prose-bk ul > li { position: relative; padding-left: 20px; margin: 0.45em 0; }
+.prose-bk ul > li::before { content: ""; position: absolute; left: 2px; top: 0.78em; width: 7px; height: 1px; background: var(--ink-muted); }
+.prose-bk code:not(pre code) { font-family: var(--font-mono); font-size: 0.86em; background: var(--surface-2); border: 1px solid var(--hairline); padding: 1px 5px; border-radius: 5px; }
+.prose-bk strong { font-weight: 600; }
+.prose-bk .not-prose p { margin: 0; }
+.prose-bk .not-prose ul, .prose-bk .not-prose ol { margin: 0; }
+.prose-bk .not-prose li { padding-left: 0; margin: 0; }
+.prose-bk .not-prose li::before { display: none; }
+/* Grid items may shrink below their content width, so wide children scroll inside their own box instead of the page. */
+.grid > * { min-width: 0; }
+
+/* ---- Landing (UI-A): section rhythm, headline scale, motion ---- */
+.sec-pad { padding-block: 72px; }
+@media (min-width: 768px) { .sec-pad { padding-block: 112px; } }
+.h-xl { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.02em; line-height: 0.98; font-size: clamp(44px, 9vw, 88px); }
+.h-lg { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.015em; line-height: 1; font-size: clamp(38px, 6.4vw, 68px); }
+.lead { font-size: 18px; line-height: 1.55; color: var(--ink-muted); }
+@media (min-width: 768px) { .lead { font-size: 20px; } }
+@keyframes coin-run { 0% { transform: translateX(0); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateX(var(--run, 120px)); opacity: 0; } }
+.coin-run { animation: coin-run 1.4s linear infinite; }
+@keyframes scan-y { 0% { top: 0; } 100% { top: calc(100% - 2px); } }
+.scan-y { animation: scan-y 1.6s ease-in-out infinite alternate; }
+@keyframes pop-in { from { opacity: 0; transform: translateY(6px) scale(0.98); } to { opacity: 1; transform: none; } }
+.pop-in { animation: pop-in 380ms var(--ease) both; }
+@keyframes shake-x { 0%, 100% { transform: none; } 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+.shake-x { animation: shake-x 0.35s ease-in-out 2; }
+.reveal-pre { opacity: 0; transform: translateY(14px); }
+.reveal-in { opacity: 1; transform: none; transition: opacity 420ms var(--ease), transform 420ms var(--ease); }
+@media (prefers-reduced-motion: reduce) { .reveal-pre { opacity: 1; transform: none; } .coin-run, .scan-y { animation: none; } }
+
+/* Estimates are never solid: dashed slate. */
+.est-line { stroke: var(--estimate); stroke-dasharray: 6 5; }
+.est-tag { border: 1px dashed var(--estimate); color: var(--estimate); }
+
+/* While the judge tour bar is showing, keep the end of every page clear of it. */
+html[data-tour] body { padding-bottom: 112px; }
+@media (min-width: 768px) { html[data-tour] body { padding-bottom: 96px; } }

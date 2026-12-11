@@ -1,0 +1,8 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+  - "sim"
+onlyBuiltDependencies:
+  - esbuild
+  - sharp
+  - unrs-resolver

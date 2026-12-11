@@ -1,0 +1,12 @@
+{
+  "project_name": "CompostIQ",
+  "onboarded": true,
+  "stage": "docs",
+  "current_focus": "Prototype docs done (Bunker shell). Next: PROTOTYPE-BUILD-PLAN Q0, M1 deck screens by 17 Dec",
+  "next_question": "Q-13 Neon + Vercel; Q-04 hardware budget",
+  "open_questions": 13,
+  "assumptions": 0,
+  "handoff_ready": false,
+  "last_session": "2026-12-11",
+  "last_updated": "2026-12-11"
+}

@@ -1,0 +1,4 @@
+{ "name": "@ciq/sim", "version": "0.1.0", "private": true, "type": "module",
+  "scripts": { "start": "tsx src/run.ts", "replay": "tsx src/replay.ts", "test": "vitest run --reporter=dot --passWithNoTests", "typecheck": "tsc --noEmit" },
+  "dependencies": { "@ciq/engine": "workspace:*" },
+  "devDependencies": { "tsx": "4.23.15", "typescript": "^5.9.3", "vitest": "5.1.2", "@types/node": "^22.20.7" } }
