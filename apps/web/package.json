@@ -10,8 +10,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run --reporter=dot --passWithNoTests",
     "e2e": "playwright test",
-    "db:push": "tsx scripts/db-push.ts",
-    "db:seed": "tsx scripts/db-seed.ts"
+    "db:push": "tsx scripts/db-push.mts",
+    "db:seed": "tsx --conditions=react-server scripts/db-seed.mts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

@@ -1,0 +1,105 @@
+{
+  "demo": true,
+  "societies": [
+    {
+      "code": "PWI",
+      "name": "Powai Heights CHS",
+      "ward": "S ward",
+      "lat": 19.1197,
+      "lng": 72.9051,
+      "bwg_status": "yes"
+    },
+    {
+      "code": "GKP",
+      "name": "Ghatkopar Garden CHS",
+      "ward": "N ward",
+      "lat": 19.086,
+      "lng": 72.9081,
+      "bwg_status": "yes"
+    }
+  ],
+  "buyers": [
+    {
+      "id": "buy-1",
+      "name": "Green Tulsi Nursery",
+      "kind": "nursery",
+      "lat": 19.1136,
+      "lng": 72.9253,
+      "min_kg": 2,
+      "max_kg": 20,
+      "grades": [
+        "A",
+        "B"
+      ],
+      "reliability": 0.9
+    },
+    {
+      "id": "buy-2",
+      "name": "Vikhroli Urban Farm",
+      "kind": "farm",
+      "lat": 19.1103,
+      "lng": 72.9295,
+      "min_kg": 3,
+      "max_kg": 40,
+      "grades": [
+        "B"
+      ],
+      "reliability": 0.8
+    },
+    {
+      "id": "buy-3",
+      "name": "Thane Landscape Works",
+      "kind": "landscaper",
+      "lat": 19.2183,
+      "lng": 72.9781,
+      "min_kg": 3,
+      "max_kg": 50,
+      "grades": [
+        "A",
+        "B"
+      ],
+      "reliability": 0.7
+    },
+    {
+      "id": "buy-4",
+      "name": "Navi Mumbai Organic Co-op",
+      "kind": "farm",
+      "lat": 19.033,
+      "lng": 73.0297,
+      "min_kg": 5,
+      "max_kg": 60,
+      "grades": [
+        "A"
+      ],
+      "reliability": 0.85
+    },
+    {
+      "id": "buy-5",
+      "name": "Sion Rooftop Gardens",
+      "kind": "nursery",
+      "lat": 19.0434,
+      "lng": 72.8616,
+      "min_kg": 0.5,
+      "max_kg": 8,
+      "grades": [
+        "A",
+        "B"
+      ],
+      "reliability": 0.95
+    },
+    {
+      "id": "buy-6",
+      "name": "Karjat Orchard Estate",
+      "kind": "farm",
+      "lat": 18.9096,
+      "lng": 73.3236,
+      "min_kg": 10,
+      "max_kg": 200,
+      "grades": [
+        "A",
+        "B"
+      ],
+      "reliability": 0.6
+    }
+  ]
+}

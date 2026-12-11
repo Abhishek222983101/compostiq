@@ -1,0 +1,9 @@
+{
+  "verified": false,
+  "landfill_doc": 0.15,
+  "docf": 0.5,
+  "f": 0.5,
+  "compost_ch4_g_per_kg": 4,
+  "gwp_ch4": 28,
+  "source": "IPCC 2006 Guidelines Vol. 5 (food waste DOC 15 % wet, DOCf 0.5, F 0.5; composting 4 g CH4/kg wet, per CDM AMS-III.F); GWP100 28 (IPCC AR5). Constants recalled from the guidelines and NOT yet re-checked against the text (OPEN-QUESTIONS Q-08)."
+}

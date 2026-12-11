@@ -45,7 +45,7 @@ export function detectAnomalies(i: AnomalyInput): Anomaly[] {
 
   if (i.phase !== "curing" && i.age_h >= 48 && i.age_h <= 24 * 10) {
     const day = i.recent.filter((r) => r.ts >= i.now_ms - 24 * 3600_000 && r.core !== null && r.amb !== null);
-    if (day.length >= 6 && day.every((r) => (r.core as number) - (r.amb as number) < 2) && last.moist !== null && last.moist >= i.moisture_band.low && last.moist <= i.moisture_band.high && (i.phase === "mesophilic")) {
+    if (day.length >= 6 && day.every((r) => (r.core as number) - (r.amb as number) < 3) && last.moist !== null && last.moist >= i.moisture_band.low && last.moist <= i.moisture_band.high && (i.phase === "mesophilic")) {
       out.push({ code: "STALLED", severity: "warn", detail: { hours: 24 }, suggested: "No heat for 24 hours with moisture in band. Add nitrogen-rich greens (kitchen scraps) and stir, then check again tomorrow." });
     }
   }

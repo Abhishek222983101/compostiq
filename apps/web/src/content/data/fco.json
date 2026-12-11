@@ -1,0 +1,9 @@
+{
+  "note": "Fertiliser (Control) Order limits for city compost. Only the 1985 Schedule IV row is read from the order text; the 2024 amendment row is from a secondary source and flagged.",
+  "versions": [
+    { "id": "FCO-1985-S4", "label": "FCO 1985, Schedule IV (city compost)", "verified": true, "source": "India Code FCO text; CPHEEO 2018 advisory",
+      "limits": { "moisture_pct": { "max": 25 }, "c_n_ratio": { "max": 20 }, "ph": { "min": 6.5, "max": 7.5 }, "ec_ds_m": { "max": 4 } } },
+    { "id": "FCO-2024-AMD", "label": "FCO as amended up to Oct 2024", "verified": false, "source": "GeM 2026 product specification (secondary). Read the gazette before relying on it (Q-06).",
+      "limits": { "moisture_pct": { "max": 25 }, "ph": { "min": 6.0, "max": 8.0 }, "ec_ds_m": { "max": 6.0 }, "npk_pct": { "min": 1.2 } } }
+  ]
+}

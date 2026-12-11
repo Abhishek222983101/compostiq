@@ -1,0 +1,6 @@
+{
+  "verified": false,
+  "note": "Placeholder band in INR per kg, not a market price. Replace with quotes from three Mumbai nurseries (OPEN-QUESTIONS Q-07).",
+  "source": "[ASSUMED] team estimate, no source",
+  "per_kg": { "A": { "low": 14, "high": 20 }, "B": { "low": 9, "high": 14 } }
+}

@@ -1,0 +1,26 @@
+{
+  "defaults": { "lid": "closed", "estop": false, "tank_l": 5, "water_today_l": 0, "core_c": 55, "moisture_pct": 45, "online": true, "running": null, "motor_ma": 800, "stall_ma": 2500, "stall_ms": 0 },
+  "decide": [
+    { "id": "S-0",  "name": "normal stir is allowed",                 "state": {}, "req": { "kind": "stir", "secs": 120 }, "expect": { "allow": true } },
+    { "id": "S-0b", "name": "normal spray is allowed",                "state": {}, "req": { "kind": "spray", "ml": 900 }, "expect": { "allow": true } },
+    { "id": "S-1a", "name": "stir refused with the lid open",         "state": { "lid": "open" }, "req": { "kind": "stir", "secs": 60 }, "expect": { "allow": false, "reason": "lid_open" } },
+    { "id": "S-1b", "name": "anything refused after the e-stop",      "state": { "estop": true }, "req": { "kind": "stir", "secs": 60 }, "expect": { "allow": false, "reason": "estop" } },
+    { "id": "S-3a", "name": "spray of 5 L exceeds the per-cycle cap", "state": {}, "req": { "kind": "spray", "ml": 5000 }, "expect": { "allow": false, "reason": "over_cycle_cap" } },
+    { "id": "S-3b", "name": "third spray of the day exceeds the daily cap", "state": { "water_today_l": 2.2 }, "req": { "kind": "spray", "ml": 1000 }, "expect": { "allow": false, "reason": "over_daily_cap" } },
+    { "id": "S-4",  "name": "empty tank refuses a spray",             "state": { "tank_l": 0.2 }, "req": { "kind": "spray", "ml": 900 }, "expect": { "allow": false, "reason": "tank_empty" } },
+    { "id": "S-5",  "name": "never sprays while offline",             "state": { "online": false }, "req": { "kind": "spray", "ml": 500 }, "expect": { "allow": false, "reason": "offline_no_spray" } },
+    { "id": "S-6",  "name": "stir longer than 180 s is refused",      "state": {}, "req": { "kind": "stir", "secs": 400 }, "expect": { "allow": false, "reason": "over_max_runtime" } },
+    { "id": "S-7a", "name": "no water on a core above 65 °C",         "state": { "core_c": 67 }, "req": { "kind": "spray", "ml": 500 }, "expect": { "allow": false, "reason": "too_hot_no_spray" } },
+    { "id": "S-7b", "name": "no water when already too wet",          "state": { "moisture_pct": 68 }, "req": { "kind": "spray", "ml": 500 }, "expect": { "allow": false, "reason": "too_wet_no_spray" } },
+    { "id": "S-8",  "name": "zero or negative amounts are refused",   "state": {}, "req": { "kind": "spray", "ml": 0 }, "expect": { "allow": false, "reason": "bad_amount" } },
+    { "id": "S-9",  "name": "a second command while running is refused", "state": { "running": "stir" }, "req": { "kind": "spray", "ml": 500 }, "expect": { "allow": false, "reason": "busy" } }
+  ],
+  "events": [
+    { "id": "E-1", "name": "lid opens during a stir: motor stops within 100 ms", "state": { "running": "stir" }, "event": { "kind": "lid_open" }, "expect": { "stop": true, "reason": "lid_open_stop", "within_ms": 100 } },
+    { "id": "E-2", "name": "lid opens while idle: nothing to stop",              "state": {}, "event": { "kind": "lid_open" }, "expect": { "stop": false } },
+    { "id": "E-3", "name": "e-stop during a spray stops it at once",             "state": { "running": "spray" }, "event": { "kind": "estop" }, "expect": { "stop": true, "reason": "estop_stop", "within_ms": 0 } },
+    { "id": "E-4", "name": "held paddle: current above the limit for 300 ms stops the motor", "state": { "running": "stir" }, "event": { "kind": "motor_current", "ma": 3400, "for_ms": 320 }, "expect": { "stop": true, "reason": "stall", "within_ms": 300 } },
+    { "id": "E-5", "name": "a brief current spike is not a stall",               "state": { "running": "stir" }, "event": { "kind": "motor_current", "ma": 3400, "for_ms": 120 }, "expect": { "stop": false } },
+    { "id": "E-6", "name": "power on: every output is off",                      "state": { "running": "spray" }, "event": { "kind": "power_on" }, "expect": { "stop": true, "reason": "boot_outputs_off", "within_ms": 0 } }
+  ]
+}

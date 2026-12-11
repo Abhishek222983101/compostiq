@@ -9,7 +9,7 @@ const hash2 = (a: number, b: number) => mulberry32((a * 2654435761) ^ (b * 40503
 
 export type SimParams = {
   seed: number; start_ms: number; ambient_mean: number; ambient_amp: number; start_mass_kg: number; start_moisture: number;
-  q0: number; ks: number; tau_h: number; stall?: boolean; // stall: starts without enough nitrogen, no heat until fixed
+  q0: number; ks: number; tau_h: number; stall?: boolean; stall_fix_h?: number; // stall: starts without enough nitrogen, no heat until greens are added at stall_fix_h
 };
 export type SimState = { ms: number; S: number; T: number; water_kg: number; dry_kg: number; O2: number; last_stir_ms: number | null; water_added_today_l: number };
 
@@ -94,11 +94,35 @@ export function runBatch(p: SimParams, hours: number, opts: { operator?: boolean
         const m = moistureOf(s);
         if (h % 6 === 5 && m < 49.5 && s.T < 65) { const w = Math.min(1.5, (massOf(s) * (0.55 - m / 100)) / 0.45); a = { ...a, water_l: w }; acts.push({ water_l: Math.round(w * 100) / 100, at: s.ms }); }
         if (h % 6 === 5 && m > 62) { const d = Math.min(1.5, (massOf(s) * (m / 100 - 0.55)) / 0.45); a = { ...a, dry_kg: d, stir: true }; acts.push({ dry_kg: Math.round(d * 100) / 100, at: s.ms }); }
-        if (p.stall && h === 30) { a = { ...a, greens_kg: 1.5, stir: true }; acts.push({ stir: true, at: s.ms }); }
+        if (p.stall && p.stall_fix_h === h) { a = { ...a, greens_kg: 1.5, stir: true }; acts.push({ stir: true, at: s.ms }); }
       }
       s = stepSim(p, s, 10, a);
     }
     out.push({ s, actions: acts });
+  }
+  return out;
+}
+
+export type FineStep = { s: SimState; acts: { water_l?: number; dry_kg?: number; stir?: boolean; greens_kg?: number; at: number }[] };
+/** Same operator policy as runBatch, but returns every 10-minute step (what a unit would report). */
+export function runBatchFine(p: SimParams, hours: number, opts: { operator?: boolean; faults?: (stepIndex: number) => Faults } = { operator: true }) {
+  let s = initSim(p);
+  const out: FineStep[] = [];
+  for (let h = 0; h < hours; h++) {
+    for (let i = 0; i < 6; i++) {
+      let a: SimAction = {};
+      const acts: FineStep["acts"] = [];
+      if (opts.operator !== false && i === 0) {
+        const every = s.T >= 45 ? 12 : 24;
+        if (h % every === every - 1) { a = { ...a, stir: true }; acts.push({ stir: true, at: s.ms }); }
+        const m = moistureOf(s);
+        if (h % 6 === 5 && m < 49.5 && s.T < 65) { const w = Math.min(1.5, (massOf(s) * (0.55 - m / 100)) / 0.45); a = { ...a, water_l: w }; acts.push({ water_l: Math.round(w * 100) / 100, at: s.ms }); }
+        if (h % 6 === 5 && m > 62) { const d = Math.min(1.5, (massOf(s) * (m / 100 - 0.55)) / 0.45); a = { ...a, dry_kg: d, stir: true }; acts.push({ dry_kg: Math.round(d * 100) / 100, at: s.ms }); }
+        if (p.stall && p.stall_fix_h === h) { a = { ...a, greens_kg: 1.5, stir: true }; acts.push({ greens_kg: 1.5, stir: true, at: s.ms }); }
+      }
+      s = stepSim(p, s, 10, a);
+      out.push({ s, acts });
+    }
   }
   return out;
 }

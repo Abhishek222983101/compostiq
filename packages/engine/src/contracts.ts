@@ -66,4 +66,4 @@ export type Recommendation = {
 export type Anomaly = { code: AnomalyCode; severity: "info" | "warn" | "risk"; detail: Record<string, unknown>; suggested: string };
 export type AnomalyCode =
   | "TEMP_SENTINEL" | "FLATLINE" | "STALE" | "OFFLINE" | "TOO_HOT" | "TOO_WET" | "TOO_DRY"
-  | "STALLED" | "WEIGHT_JUMP" | "ROBUST_Z" | "INGEST_REJECTED" | "LID_OPEN" | "SEQ_GAP";
+  | "STALLED" | "WEIGHT_JUMP" | "ROBUST_Z" | "INGEST_REJECTED" | "LID_OPEN" | "SEQ_GAP" | "CORRECTION_FAILED";
