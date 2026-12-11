@@ -12,3 +12,5 @@ out/
 docs/screens/tmp/
 graft/
 *.log
+.vercel
+.env*
