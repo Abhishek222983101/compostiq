@@ -28,6 +28,8 @@ It weighs what goes in, corrects itself within safe limits, estimates when the c
 ## ▶ Try it in 3 minutes
 
 > No sign-up. Open the live site and press **Start the judge tour**, or follow these eight stops. Every step opens a real page.
+>
+> Prefer to watch first? A 100-second screen capture of the live site is in [`docs/assets/demo-tour.mp4`](docs/assets/demo-tour.mp4).
 
 | # | Stop | What to do | What you will see |
 |---|---|---|---|
@@ -60,7 +62,7 @@ It weighs what goes in, corrects itself within safe limits, estimates when the c
 ## 🧭 The problem
 
 - **The law changed.** Under the **SWM Rules 2026** (in force 1 April 2026) a *bulk waste generator*, meaning 20,000 m² or more, 40,000 L of water a day or 100 kg of waste a day, **residential societies included**, must process wet waste on site (or buy certificates) and file an annual return by 30 June.
-- **Mumbai is enforcing it.** BMC counts about **4,860** such societies; enforcement began on 1 June 2026 in S ward and N ward.
+- **Mumbai is enforcing it.** BMC estimates about **4,860** such societies (HT; other outlets print 4,680); enforcement began on 1 June 2026 in S ward and N ward.
 - **Composting fails quietly.** Too wet and it smells, too dry and it stops, small bins may never reach the 55 °C that kills pathogens, and there is **no record** of what happened or whether it is finished. No single maturity test exists.
 - **Today's options** (machines at ₹1.2 to 12 lakh, bin apps, the BMC fee route) leave the proof on a panel or nowhere.
 
