@@ -195,7 +195,7 @@ export function CodeBlock({ code, lang, title, className }: { code: string; lang
         <span className="font-mono text-[11.5px] text-white/50">{title ?? lang ?? "shell"}</span>
         <CopyButton text={code} className="h-7 border-white/15 bg-transparent text-white/70 hover:text-white" />
       </div>
-      <pre className="overflow-x-auto p-4 font-mono text-[13px] leading-6"><code>{code}</code></pre>
+      <pre tabIndex={0} aria-label="Code sample" className="overflow-x-auto p-4 font-mono text-[13px] leading-6 focus-visible:outline-2 focus-visible:outline-brand"><code>{code}</code></pre>
     </div>
   );
 }

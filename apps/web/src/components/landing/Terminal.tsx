@@ -43,7 +43,7 @@ export function Terminal({ tabs, className }: { tabs: TermTab[]; className?: str
           {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
         </button>
       </div>
-      <pre className="relative min-h-[300px] overflow-x-auto p-5 font-mono text-[14px] leading-[1.75] md:p-7 md:text-[15px]">
+      <pre tabIndex={0} aria-label="Code sample" className="relative min-h-[300px] overflow-x-auto p-5 font-mono text-[14px] leading-[1.75] md:p-7 md:text-[15px]">
         {shown.map((l, i) => (
           <div key={i} className={l.trimStart().startsWith("#") ? "text-white/45" : undefined}>
             {l || " "}{i === shown.length - 1 && <span className="blink ml-0.5 inline-block h-[1.05em] w-[0.55ch] translate-y-[3px] bg-white" />}

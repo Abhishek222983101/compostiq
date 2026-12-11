@@ -8,5 +8,5 @@ for (const path of ["/", "/live", "/b/PWI-A-0042", "/p/PWI-A-0041", "/market", "
 }
 test("mobile: menu opens and the tour starts", async ({ page }) => {
   await page.goto("/"); await page.getByRole("button", { name: "Open menu" }).click();
-  await expect(page.getByRole("link", { name: /Start the judge tour/ }).last()).toBeVisible();
+  await expect(page.locator("a:has-text('Start the judge tour')").last()).toBeVisible();
 });
