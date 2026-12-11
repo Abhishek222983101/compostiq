@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 270" role="img" aria-label="Passport hash chain: edit one event and the chain breaks at that exact event">
+  <defs><style>
+    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+    .ok{opacity:0;animation:ok 10s infinite}.o1{animation-delay:.4s}.o2{animation-delay:.9s}.o3{animation-delay:1.4s}.o4{animation-delay:1.9s}.o5{animation-delay:2.4s}.o6{animation-delay:2.9s}
+    @keyframes ok{0%{opacity:0}4%,44%{opacity:1}50%,100%{opacity:0}}
+    .bad{opacity:0;animation:bad 10s infinite}
+    @keyframes bad{0%,55%{opacity:0}60%,92%{opacity:1}100%{opacity:0}}
+    @keyframes seal{0%,40%{opacity:0;transform:scale(1.4) rotate(-6deg)}44%,52%{opacity:.95;transform:scale(1) rotate(-6deg)}56%,100%{opacity:0}}
+    .seal{opacity:0;transform-origin:1090px 55px;animation:seal 10s infinite}
+    .shake{animation:shake 10s infinite}@keyframes shake{0%,57%{transform:none}59%{transform:translateX(-3px)}61%{transform:translateX(3px)}63%,100%{transform:none}}
+  </style></defs>
+  <rect width="1200" height="270" fill="#fafafa"/>
+  <g class="mono" font-size="12" fill="#5f6068"><text x="40" y="34">hash_n = SHA-256( hash_(n−1) + "\n" + canonical(event) )</text></g>
+  <g stroke="#09090b" stroke-opacity=".3" stroke-width="2"><path d="M190 140h40M380 140h40M570 140h40M760 140h40M950 140h40"/></g>
+  <g class="mono" font-size="12">
+    <g><rect x="30" y="90" width="160" height="100" rx="10" fill="#fff" stroke="#09090b" stroke-opacity=".2"/><text x="46" y="116" font-weight="600" fill="#09090b">#1 batch_opened</text><text x="46" y="140" fill="#5f6068">a3f9…7c21</text><text x="46" y="166" fill="#5f6068">prev 0000…0000</text></g>
+    <g><rect x="230" y="90" width="150" height="100" rx="10" fill="#fff" stroke="#09090b" stroke-opacity=".2"/><text x="244" y="116" font-weight="600" fill="#09090b">#2 intake</text><text x="244" y="140" fill="#5f6068">c41e…02bd</text><text x="244" y="166" fill="#5f6068">prev a3f9…</text></g>
+    <g><rect x="420" y="90" width="150" height="100" rx="10" fill="#fff" stroke="#09090b" stroke-opacity=".2"/><text x="434" y="116" font-weight="600" fill="#09090b">#3 readings_hour</text><text x="434" y="140" fill="#5f6068">09d7…a8f0</text><text x="434" y="166" fill="#5f6068">prev c41e…</text></g>
+    <g class="shake"><rect x="610" y="90" width="150" height="100" rx="10" fill="#fff" stroke="#09090b" stroke-opacity=".2"/><text x="624" y="116" font-weight="600" fill="#09090b">#4 inspection</text><text x="624" y="140" fill="#5f6068">5be2…91c4</text><text x="624" y="166" fill="#5f6068">prev 09d7…</text></g>
+    <g><rect x="800" y="90" width="150" height="100" rx="10" fill="#fff" stroke="#09090b" stroke-opacity=".2"/><text x="814" y="116" font-weight="600" fill="#09090b">#5 harvest</text><text x="814" y="140" fill="#5f6068">e07a…33f1</text><text x="814" y="166" fill="#5f6068">prev 5be2…</text></g>
+    <g><rect x="990" y="90" width="160" height="100" rx="10" fill="#fff" stroke="#09090b" stroke-opacity=".2"/><text x="1006" y="116" font-weight="600" fill="#09090b">#6 packaged</text><text x="1006" y="140" fill="#5f6068">b9c8…d1e5</text><text x="1006" y="166" fill="#5f6068">prev e07a…</text></g>
+  </g>
+  <g fill="#0f7b4b" class="mono" font-size="20" font-weight="700" text-anchor="middle">
+    <text class="ok1" x="110" y="222">✓</text><text class="ok2" x="305" y="222">✓</text><text class="ok3" x="495" y="222">✓</text><text class="ok4" x="685" y="222">✓</text><text class="ok5" x="875" y="222">✓</text><text class="ok6" x="1070" y="222">✓</text></g>
+  <g class="bad"><rect x="610" y="90" width="150" height="100" rx="10" fill="#c2261b" fill-opacity=".08" stroke="#c2261b" stroke-width="2.5"/><text x="685" y="222" text-anchor="middle" class="mono" font-size="14" font-weight="700" fill="#c2261b">edited → breaks at #4</text>
+    <g class="mono" font-size="20" font-weight="700" fill="#c2261b" text-anchor="middle"><text x="875" y="222">✕</text><text x="1070" y="222">✕</text></g></g>
+  <g class="seal"><circle cx="1090" cy="55" r="40" fill="none" stroke="#7C2D12" stroke-width="3"/><text x="1090" y="50" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#7C2D12">CHAIN</text><text x="1090" y="64" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#7C2D12">INTACT</text></g>
+</svg>

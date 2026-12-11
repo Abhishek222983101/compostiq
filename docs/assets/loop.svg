@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-label="The loop: sense, correct, estimate, prove">
+  <defs><style>
+    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.serif{font-family:Georgia,'Times New Roman',serif}
+    .n{animation:glow 8s infinite}.n2{animation-delay:2s}.n3{animation-delay:4s}.n4{animation-delay:6s}
+    @keyframes glow{0%,2%{stroke:#09090b;stroke-opacity:.18;fill:#fff}6%,22%{stroke:#C2410C;stroke-opacity:1;fill:#FFF3EC}28%,100%{stroke:#09090b;stroke-opacity:.18;fill:#fff}}
+    .t{animation:txt 8s infinite}.t2{animation-delay:2s}.t3{animation-delay:4s}.t4{animation-delay:6s}
+    @keyframes txt{0%,2%{opacity:.55}6%,22%{opacity:1}28%,100%{opacity:.55}}
+  </style></defs>
+  <rect width="1200" height="300" fill="#fafafa"/>
+  <g stroke="#09090b" stroke-opacity=".25" stroke-width="2" stroke-dasharray="6 6" fill="none"><path id="a" d="M250 150H350"/><path id="b" d="M550 150H650"/><path id="c" d="M850 150H950"/></g>
+  <g fill="#C2410C"><circle r="5"><animateMotion dur="2s" begin="0s;8s" repeatCount="indefinite" path="M250 150H350" keyPoints="0;1;1" keyTimes="0;.25;1"/></circle>
+    <circle r="5"><animateMotion dur="8s" repeatCount="indefinite" path="M550 150H650" keyPoints="0;0;1;1" keyTimes="0;.25;.5;1"/></circle>
+    <circle r="5"><animateMotion dur="8s" repeatCount="indefinite" path="M850 150H950" keyPoints="0;0;1;1" keyTimes="0;.5;.75;1"/></circle></g>
+  <g class="serif" text-anchor="middle">
+    <rect class="n" x="50" y="70" width="200" height="160" rx="14" stroke-width="2"/><text class="t mono" x="150" y="108" font-size="13" fill="#5f6068">1 · the bin</text><text class="t" x="150" y="160" font-size="40" fill="#09090b">Sense</text><text class="t mono" x="150" y="196" font-size="12" fill="#5f6068">signed every minute</text>
+    <rect class="n n2" x="350" y="70" width="200" height="160" rx="14" stroke-width="2"/><text class="t t2 mono" x="450" y="108" font-size="13" fill="#5f6068">2 · the loop</text><text class="t t2" x="450" y="160" font-size="40" fill="#09090b">Correct</text><text class="t t2 mono" x="450" y="196" font-size="12" fill="#5f6068">approve · act · re-check</text>
+    <rect class="n n3" x="650" y="70" width="200" height="160" rx="14" stroke-width="2"/><text class="t t3 mono" x="750" y="108" font-size="13" fill="#5f6068">3 · the engine</text><text class="t t3" x="750" y="160" font-size="40" fill="#09090b">Estimate</text><text class="t t3 mono" x="750" y="196" font-size="12" fill="#3F5A86">a range, with reasons</text>
+    <rect class="n n4" x="950" y="70" width="200" height="160" rx="14" stroke-width="2"/><text class="t t4 mono" x="1050" y="108" font-size="13" fill="#5f6068">4 · the passport</text><text class="t t4" x="1050" y="160" font-size="40" fill="#09090b">Prove</text><text class="t t4 mono" x="1050" y="196" font-size="12" fill="#5f6068">verify in your browser</text>
+  </g>
+</svg>

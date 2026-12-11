@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" role="img" aria-label="CompostIQ: every kilo, proven">
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.1" fill="#09090b" fill-opacity="0.10"/></pattern>
+    <linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fafafa" stop-opacity="0"/><stop offset="1" stop-color="#fafafa"/></linearGradient>
+    <style>
+      .serif{font-family:Georgia,'Times New Roman',serif}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+      .draw{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 7s cubic-bezier(.22,1,.36,1) infinite}
+      @keyframes draw{0%{stroke-dashoffset:1400}55%{stroke-dashoffset:0}100%{stroke-dashoffset:0}}
+      .est{stroke-dasharray:7 7;opacity:0;animation:est 7s ease infinite}
+      @keyframes est{0%,50%{opacity:0}62%,92%{opacity:1}100%{opacity:0}}
+      .pulse{animation:pulse 1.6s ease-in-out infinite;transform-origin:center}
+      @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+      .tag{opacity:0;animation:tag 7s ease infinite}
+      @keyframes tag{0%,58%{opacity:0}68%,92%{opacity:1}100%{opacity:0}}
+      .chip{opacity:0;animation:chip 7s ease infinite}
+      .c1{animation-delay:.2s}.c2{animation-delay:.9s}.c3{animation-delay:1.6s}.c4{animation-delay:2.3s}
+      @keyframes chip{0%{opacity:0;transform:translateY(8px)}12%,88%{opacity:1;transform:none}100%{opacity:0}}
+      .ring{animation:ring 3s ease-out infinite;transform-origin:center;transform-box:fill-box}
+      @keyframes ring{0%{transform:scale(.6);opacity:.7}100%{transform:scale(2.4);opacity:0}}
+    </style>
+  </defs>
+  <rect width="1200" height="440" fill="#fafafa"/>
+  <rect width="1200" height="440" fill="url(#dots)"/>
+  <g stroke="#09090b" stroke-opacity=".35" stroke-width="2" fill="none"><path d="M30 20h26M30 20v26"/><path d="M1170 20h-26M1170 20v26"/><path d="M30 420h26M30 420v-26"/><path d="M1170 420h-26M1170 420v-26"/></g>
+  <!-- title -->
+  <g transform="translate(70 74)">
+    <rect x="0" y="-24" width="34" height="34" rx="8" fill="none" stroke="#C2410C" stroke-width="2.4"/>
+    <path d="M8 4c0-9 6-15 17-16 1 11-5 17-14 17" fill="none" stroke="#C2410C" stroke-width="2.4" stroke-linejoin="round"/>
+    <text x="48" y="2" class="mono" font-size="22" font-weight="600" fill="#09090b">CompostIQ</text>
+    <circle cx="206" cy="-7" r="5" fill="#C2410C" class="pulse"/><text x="220" y="-1" class="mono" font-size="13" fill="#5f6068">live · signed readings</text>
+  </g>
+  <text x="70" y="178" class="serif" font-size="78" fill="#09090b" letter-spacing="-2">Every kilo,</text>
+  <text x="70" y="256" class="serif" font-size="78" fill="#C2410C" letter-spacing="-2">proven.</text>
+  <text x="70" y="298" class="mono" font-size="14.5" fill="#5f6068">A smart compost unit and platform. It senses,</text>
+  <text x="70" y="320" class="mono" font-size="14.5" fill="#5f6068">corrects itself safely, estimates maturity honestly,</text>
+  <text x="70" y="342" class="mono" font-size="14.5" fill="#5f6068">and gives every batch a passport anyone can verify.</text>
+  <g class="mono" font-size="13">
+    <g class="chip c1"><rect x="70" y="372" width="104" height="34" rx="17" fill="#fff" stroke="#09090b" stroke-opacity=".18"/><text x="122" y="394" text-anchor="middle" fill="#09090b">1 Sense</text></g>
+    <g class="chip c2"><rect x="184" y="372" width="116" height="34" rx="17" fill="#fff" stroke="#09090b" stroke-opacity=".18"/><text x="242" y="394" text-anchor="middle" fill="#09090b">2 Correct</text></g>
+    <g class="chip c3"><rect x="310" y="372" width="122" height="34" rx="17" fill="#fff" stroke="#3F5A86" stroke-dasharray="4 3"/><text x="371" y="394" text-anchor="middle" fill="#3F5A86">3 Estimate</text></g>
+    <g class="chip c4"><rect x="442" y="372" width="104" height="34" rx="17" fill="#09090b"/><text x="494" y="394" text-anchor="middle" fill="#fff">4 Prove</text></g>
+  </g>
+  <!-- curve panel -->
+  <g transform="translate(640 60)">
+    <rect width="500" height="320" rx="14" fill="#fff" stroke="#09090b" stroke-opacity=".12"/>
+    <text x="22" y="34" class="mono" font-size="12" fill="#5f6068">batch PWI-A-0042 · core temperature</text>
+    <rect x="96" y="56" width="150" height="214" fill="#C2410C" fill-opacity=".07"/>
+    <g stroke="#09090b" stroke-opacity=".07"><path d="M30 80h450M30 130h450M30 180h450M30 230h450"/></g>
+    <path d="M30 80h450" stroke="#C2410C" stroke-opacity=".35" stroke-dasharray="2 5" transform="translate(0 20)"/>
+    <text x="474" y="96" text-anchor="end" class="mono" font-size="10" fill="#C2410C">55 °C pathogen line</text>
+    <path id="curve" class="draw" d="M30 250 C 70 246, 80 120, 130 96 S 200 86, 230 118 S 290 200, 330 226" fill="none" stroke="#09090b" stroke-width="3.2" stroke-linecap="round"/>
+    <path class="est" d="M330 226 C 370 238, 410 244, 462 246" fill="none" stroke="#3F5A86" stroke-width="3"/>
+    <rect x="372" y="56" width="90" height="214" fill="#3F5A86" fill-opacity=".09" class="tag"/>
+    <g class="tag"><rect x="344" y="282" width="118" height="24" rx="4" fill="#3F5A86" fill-opacity=".1" stroke="#3F5A86" stroke-dasharray="4 3"/><text x="403" y="299" text-anchor="middle" class="mono" font-size="12" fill="#3F5A86" font-weight="600">Estimate · 4 to 16 days</text></g>
+    <circle r="6" fill="#C2410C"><animateMotion dur="7s" repeatCount="indefinite" keyTimes="0;0.55;1" keyPoints="0;1;1" calcMode="linear"><mpath href="#curve"/></animateMotion></circle>
+    <circle r="6" fill="none" stroke="#C2410C" class="ring"><animateMotion dur="7s" repeatCount="indefinite" keyTimes="0;0.55;1" keyPoints="0;1;1" calcMode="linear"><mpath href="#curve"/></animateMotion></circle>
+    <g class="mono" font-size="11" fill="#5f6068"><text x="30" y="296">2 Dec</text><text x="200" y="296">7 Dec</text></g>
+  </g>
+  <rect y="380" width="1200" height="60" fill="url(#fade)"/>
+</svg>
