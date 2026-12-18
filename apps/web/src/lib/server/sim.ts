@@ -40,7 +40,10 @@ async function tickUnit(code: string, nowMs: number): Promise<number> {
   let pending: Cmd[] = (await db`select id, kind, params from commands where unit = ${code} and status = 'sent' and expires_at > now() order by created_at`) as Cmd[];
   let sent = 0;
   const interval = u.interval_s * 1000;
-  const step = Math.min(10, Math.max(1, Math.round(interval / 60_000)));
+  // A long idle gap means a big backlog: widen the step (up to the 10 min physics limit) so one visit catches up inside the time budget.
+  const backlogMin = Math.max(0, (nowMs - s.ms) / 60_000);
+  const step = Math.min(10, Math.max(1, Math.round(interval / 60_000), Math.ceil(backlogMin / 600)));
+  const t0 = Date.now();
 
   type Out = { seq: number; ts: number; t_core: number | null; t_amb: number | null; moist_raw: number; weight_raw: number; lid: "closed" };
   let out: Out[] = []; let events: { seq: number; ts: number; type: string; data: Record<string, string | number | boolean | null> }[] = [];
@@ -52,9 +55,11 @@ async function tickUnit(code: string, nowMs: number): Promise<number> {
     if (r.status !== 200) { console.error("sim ingest", code, r.status, r.body); out = []; events = []; throw new Error(`ingest ${r.status}`); }
     pending = pending.concat(((r.body.commands as Cmd[]) ?? []));
     sent += out.length; out = []; events = [];
+    await db`update units set ticked_at = now() where code = ${code}`; // heartbeat: a slow catch-up must not be claimed again by a second tick
   };
   const dueSteps = Math.floor((nowMs - s.ms) / (step * 60_000));
   for (let i = 0; i < Math.min(dueSteps, 1000); i++) {
+    if (Date.now() - t0 > 35_000) break; // stay inside the function limit; the rest is caught up by the next visit
     let act: SimAction = {};
     const hourStart = Math.floor(s.ms / H) !== Math.floor((s.ms + step * 60_000) / H);
     if (hourStart && sim.auto_operator) {
