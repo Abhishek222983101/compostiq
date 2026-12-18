@@ -28,7 +28,7 @@ export async function POST(req: Request) {
     let commandId: string | null = null;
     if (r.kind === "water") {
       commandId = ulid();
-      await db`insert into commands (id, unit, batch, kind, params, requested_by, expires_at) values (${commandId}, ${batch.unit}, ${batch.code}, 'spray', ${JSON.stringify({ ml: Math.round(r.amount * 1000) })}::jsonb, ${session.uid}, now() + interval '10 minutes')`;
+      await db`insert into commands (id, unit, batch, kind, params, requested_by, expires_at) values (${commandId}, ${batch.unit}, ${batch.code}, 'spray', ${JSON.stringify({ ml: Math.round(r.amount * 1000) })}::jsonb, ${session.uid}, now() + (select make_interval(secs => greatest(600, 2 * interval_s + 120)) from units where code = ${batch.unit}))`;
     }
     await db`insert into corrections (id, batch, kind, recommendation, command_id, before, by_user) values (${id}, ${batch.code}, ${r.kind}, ${JSON.stringify(r)}::jsonb, ${commandId}, ${JSON.stringify({ moisture_pct: st.moisture_pct })}::jsonb, ${session.uid})`;
     await appendEvent(batch.code, { type: "correction_approved", actor: `${session.role}:${session.uid}`, payload: { correction_id: id, kind: r.kind, amount: r.amount, unit: r.unit, formula: r.formula.text, before_moisture_pct: st.moisture_pct } });

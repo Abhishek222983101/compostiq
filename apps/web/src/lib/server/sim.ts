@@ -96,7 +96,7 @@ async function tickUnit(code: string, nowMs: number): Promise<number> {
 }
 
 async function queueCmd(unit: string, batch: string, kind: "stir" | "spray", params: Record<string, number>, by: string) {
-  await sql()`insert into commands (id, unit, batch, kind, params, requested_by, expires_at) values (${ulid()}, ${unit}, ${batch}, ${kind}, ${JSON.stringify(params)}::jsonb, ${by}, now() + interval '10 minutes')`;
+  await sql()`insert into commands (id, unit, batch, kind, params, requested_by, expires_at) values (${ulid()}, ${unit}, ${batch}, ${kind}, ${JSON.stringify(params)}::jsonb, ${by}, now() + (select make_interval(secs => greatest(600, 2 * interval_s + 120)) from units where code = ${unit}))`;
 }
 
 /** Brings every simulated unit up to now through the same signed ingest path a real unit uses. Safe to call often: each unit is claimed for 25 s at a time. */

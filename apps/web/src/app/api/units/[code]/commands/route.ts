@@ -25,7 +25,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ code: s
     const d = decide({ lid: "closed", estop: false, tank_l: 5, water_today_l: Number(w?.l ?? 0) + Number(q?.l ?? 0), core_c: b.state.core_c ?? null, moisture_pct: b.state.moisture_pct ?? null, online: true, running: null, motor_ma: 0, stall_ma: 2500, stall_ms: 0 }, p.data.kind === "spray" ? { kind: "spray", ml: p.data.ml } : { kind: "stir", secs: p.data.secs });
     if (!d.allow) throw new HttpError(422, `Refused before sending: ${d.reason}.`);
     const id = ulid();
-    await db`insert into commands (id, unit, batch, kind, params, requested_by, expires_at) values (${id}, ${unit.code}, ${b.code}, ${p.data.kind}, ${JSON.stringify(p.data.kind === "spray" ? { ml: p.data.ml } : { secs: p.data.secs })}::jsonb, ${session.uid}, now() + interval '10 minutes')`;
+    await db`insert into commands (id, unit, batch, kind, params, requested_by, expires_at) values (${id}, ${unit.code}, ${b.code}, ${p.data.kind}, ${JSON.stringify(p.data.kind === "spray" ? { ml: p.data.ml } : { secs: p.data.secs })}::jsonb, ${session.uid}, now() + (select make_interval(secs => greatest(600, 2 * interval_s + 120)) from units where code = ${unit.code}))`;
     void BAND;
     return Response.json({ ok: true, id, expires_in_s: 600 }, { status: 201 });
   } catch (e) { return errorResponse(e); }
