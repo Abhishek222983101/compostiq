@@ -41,8 +41,16 @@ export async function POST(req: Request) {
     const upd = await db`update listings set qty_left_g = qty_left_g - ${p.data.qty_g}, status = case when qty_left_g - ${p.data.qty_g} = 0 then 'sold_out' else status end where id = ${l.id} and qty_left_g >= ${p.data.qty_g} returning id`;
     if (!upd.length) throw new HttpError(409, "Someone else just bought that. Reload for the remaining quantity.");
     const id = ulid();
-    await db`insert into orders (id, listing, buyer, society, batch, qty_g, kind, status, placed_by) values (${id}, ${l.id}, ${"buy-demo-" + s.uid}, ${l.society}, ${l.batch}, ${p.data.qty_g}, 'sale', 'placed', ${s.uid})`;
-    await appendEvent(l.batch, { type: "order", actor: `${s.role}:${s.uid}`, payload: { order_id: id, qty_g: p.data.qty_g, kind: "sale", status: "placed" } });
+    try {
+      // The demo buyer login is not one of the seeded buyer companies, so the order carries no buyer row (placed_by names the user).
+      await db`insert into orders (id, listing, buyer, society, batch, qty_g, kind, status, placed_by) values (${id}, ${l.id}, ${null}, ${l.society}, ${l.batch}, ${p.data.qty_g}, 'sale', 'placed', ${s.uid})`;
+      await appendEvent(l.batch, { type: "order", actor: `${s.role}:${s.uid}`, payload: { order_id: id, qty_g: p.data.qty_g, kind: "sale", status: "placed" } });
+    } catch (e) {
+      // never keep stock for an order that was not recorded
+      await db`update listings set qty_left_g = qty_left_g + ${p.data.qty_g}, status = 'open' where id = ${l.id}`;
+      await db`delete from orders where id = ${id}`;
+      throw e;
+    }
     return Response.json({ ok: true, id, qty_g: p.data.qty_g }, { status: 201 });
   } catch (e) { return errorResponse(e); }
 }
