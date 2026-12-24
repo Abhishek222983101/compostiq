@@ -1,3 +1,5 @@
+import { after } from "next/server";
+import { tickSim } from "@/lib/server/sim";
 import { z } from "zod";
 import { errorResponse, HttpError } from "@/lib/server/auth";
 import { jsonBody, unitFor } from "@/lib/server/guard";
@@ -7,8 +9,10 @@ import { appendEvent } from "@/lib/server/chain-db";
 const Body = z.object({ what: z.enum(["probe_disconnect", "offline", "dry_spell", "weight_glitch", "add_dry"]), kg: z.number().min(0.1).max(1.5).optional() });
 
 /** Simulated units only: lets a judge cause a labelled fault or physical action and watch the system react. Never touches a real unit. */
+export const maxDuration = 60;
 export async function POST(req: Request, { params }: { params: Promise<{ code: string }> }) {
   try {
+    after(() => tickSim().catch((e) => console.error("tick", e)));
     const { code } = await params;
     const { session, unit } = await unitFor(code, "operator", "platform_admin");
     if (unit.kind !== "simulated") throw new HttpError(422, "Only simulated units accept injected faults.");

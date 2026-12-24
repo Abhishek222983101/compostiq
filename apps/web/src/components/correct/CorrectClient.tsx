@@ -28,7 +28,7 @@ export function CorrectClient() {
   const sp = useSearchParams();
   const { data: fleet } = useLive<FleetData>("/api/data/fleet", 20000);
   const open = (fleet?.units ?? []).filter((u) => u.batch);
-  const [code, setCode] = useState(sp.get("batch") ?? "PWI-B-0007");
+  const [code, setCode] = useState(sp.get("batch") ?? "PWI-A-0042");
   const { data, error, loading, refresh } = useLive<BatchResp>(`/api/data/batch/${code}`, 6000);
   const { can, inSociety, me } = useMe();
   const [busy, setBusy] = useState(false);

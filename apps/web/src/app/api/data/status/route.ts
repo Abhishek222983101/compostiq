@@ -1,7 +1,11 @@
+import { after } from "next/server";
+import { tickSim } from "@/lib/server/sim";
 import { sql } from "@/lib/server/db";
 import { errorResponse } from "@/lib/server/auth";
+export const maxDuration = 60;
 export async function GET() {
   try {
+    after(() => tickSim().catch((e) => console.error("tick", e)));
     const t0 = Date.now();
     const [[db], units, q, ing] = await Promise.all([
       sql()`select now() as now, (select count(*)::int from batch_events) as events, (select count(*)::int from readings) as readings`,

@@ -1,9 +1,13 @@
+import { after } from "next/server";
+import { tickSim } from "@/lib/server/sim";
 import { sql } from "@/lib/server/db";
 import { errorResponse } from "@/lib/server/auth";
 
 /** One mixed, newest-first feed for the live page: readings, commands, corrections, anomalies and passport events. */
+export const maxDuration = 60;
 export async function GET() {
   try {
+    after(() => tickSim().catch((e) => console.error("tick", e)));
     const db = sql();
     const [cmds, corr, anom, evs, rd] = await Promise.all([
       db`select c.id, c.unit, c.kind, c.params, c.status, c.refused_reason, c.created_at as at from commands c order by c.created_at desc limit 12`,
